@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Furball/Laati ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;1,400;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lav: #c4b0e8;
+            --lilac: #ddd0f7;
+            --light-lilac: #f0eaff;
+            --blush: #f5dde8;
+            --cream: #fdf8f5;
+            --deep: #8b72c4;
+            --dark: #3a2d55;
+            --mid: #6a598a;
+            --soft: #9a88bc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--dark);
+            font-family: 'Lora', serif;
+            cursor: none;
+            overflow-x: hidden
+        }
+
+        #cursor {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--deep);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: multiply;
+            transition: transform .08s
+        }
+
+        #trail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998
+        }
+
+        #stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: .6
+        }
+
+        [contenteditable="true"] {
+            outline: none;
+            border-bottom: 1px dashed rgba(196, 176, 232, .5);
+            cursor: text;
+            min-width: 10px;
+            display: inline-block
+        }
+
+        [contenteditable="true"]:focus {
+            border-bottom: 1px solid var(--deep);
+            background: rgba(196, 176, 232, .08);
+            border-radius: 3px;
+            padding: 0 3px
+        }
+
+        .editwrap {
+            position: relative;
+            display: inline-block
+        }
+
+        .edit-tip {
+            display: none !important;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 4px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-lilac)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--lav);
+            border-radius: 2px
+        }
+
+        /* ── HERO ─────────────────────────────── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, #f3eeff 0%, #fce8f3 45%, #e8ecff 100%)
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .35;
+            animation: bfloat 9s ease-in-out infinite
+        }
+
+        .b1 {
+            width: 420px;
+            height: 320px;
+            background: #cbbcea;
+            top: -60px;
+            left: -120px;
+            animation-delay: 0s
+        }
+
+        .b2 {
+            width: 320px;
+            height: 320px;
+            background: #f5c0d5;
+            top: 15%;
+            right: -100px;
+            animation-delay: -3s
+        }
+
+        .b3 {
+            width: 260px;
+            height: 220px;
+            background: #b8cef5;
+            bottom: 8%;
+            left: 15%;
+            animation-delay: -6s
+        }
+
+        .b4 {
+            width: 220px;
+            height: 220px;
+            background: #eac8f0;
+            bottom: 18%;
+            right: 5%;
+            animation-delay: -2s
+        }
+
+        @keyframes bfloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1)
+            }
+
+            50% {
+                transform: translateY(-22px) scale(1.04)
+            }
+        }
+
+        .hcontent {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        .hlabel {
+            font: 'Dancing Script', cursive;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.05rem;
+            color: var(--soft);
+            letter-spacing: 3px;
+            animation: fadeup 1.2s ease both
+        }
+
+        .hname {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 11vw, 8.5rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--dark);
+            line-height: 1;
+            letter-spacing: -2px;
+            animation: fadeup 1.2s ease .2s both;
+            margin: .4rem 0
+        }
+
+        .hage {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--deep);
+            animation: fadeup 1.2s ease .4s both;
+            margin-bottom: 1.8rem
+        }
+
+        .htag {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: clamp(.9rem, 2vw, 1.15rem);
+            color: var(--mid);
+            max-width: 500px;
+            line-height: 1.9;
+            animation: fadeup 1.2s ease .6s both
+        }
+
+        .cdwrap {
+            margin-top: 2.5rem;
+            animation: fadeup 1.2s ease .8s both;
+            text-align: center
+        }
+
+        .cdlbl {
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            color: var(--soft);
+            margin-bottom: .9rem
+        }
+
+        .cd {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .cdi {
+            background: rgba(255, 255, 255, .65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(196, 176, 232, .4);
+            border-radius: 14px;
+            padding: .9rem 1.3rem;
+            min-width: 64px;
+            text-align: center
+        }
+
+        .cdn {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1
+        }
+
+        .cdu {
+            font-family: 'Dancing Script', cursive;
+            font-size: .75rem;
+            color: var(--soft);
+            margin-top: 3px
+        }
+
+        .bdaymsg {
+            display: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--deep);
+            margin-top: 1rem;
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .5
+            }
+        }
+
+        .scrollhint {
+            position: absolute;
+            bottom: 1.8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: .85rem;
+            color: var(--soft);
+            z-index: 10;
+            animation: bob 2.5s ease-in-out infinite;
+            text-align: center
+        }
+
+        .scrollhint::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, var(--lav), transparent);
+            margin: 6px auto 0
+        }
+
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px)
+            }
+        }
+
+        .butterfly {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            animation: bfly linear infinite
+        }
+
+        @keyframes bfly {
+            0% {
+                transform: translateX(-120px) translateY(0);
+                opacity: 0
+            }
+
+            8% {
+                opacity: .9
+            }
+
+            92% {
+                opacity: .9
+            }
+
+            100% {
+                transform: translateX(calc(100vw + 120px)) translateY(-60px);
+                opacity: 0
+            }
+        }
+
+        .petal {
+            position: absolute;
+            width: 7px;
+            height: 11px;
+            border-radius: 50% 0 50% 0;
+            opacity: .55;
+            animation: petfall linear infinite;
+            pointer-events: none
+        }
+
+        @keyframes petfall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0
+            }
+
+            10% {
+                opacity: .55
+            }
+
+            90% {
+                opacity: .35
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(380deg);
+                opacity: 0
+            }
+        }
+
+        /* secret stars */
+        .sstar {
+            position: absolute;
+            opacity: .08;
+            cursor: pointer;
+            transition: opacity .4s, transform .4s;
+            z-index: 20;
+            font-size: 1rem;
+            user-select: none
+        }
+
+        .ssstar:hover,
+        .ssstar:focus {
+            opacity: 1;
+            transform: scale(1.6)
+        }
+
+        .ssstar {
+            position: absolute;
+            opacity: .08;
+            cursor: pointer;
+            transition: opacity .4s, transform .4s;
+            z-index: 20;
+            font-size: 1rem;
+            user-select: none
+        }
+
+        .ssstar:hover {
+            opacity: 1;
+            transform: scale(1.6)
+        }
+
+        @keyframes fadeup {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── SHARED ──────────────────────────── */
+        section {
+            position: relative;
+            z-index: 1
+        }
+
+        .slbl {
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            color: var(--soft);
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: .4rem
+        }
+
+        .stitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: .6rem
+        }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--lav), transparent);
+            margin: 1.2rem auto
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(38px);
+            transition: opacity .85s ease, transform .85s ease
+        }
+
+        .reveal.vis {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* ── WRITING ─────────────────────────── */
+        #writing {
+            padding: 7rem 2rem;
+            background: linear-gradient(to bottom, var(--cream), #f3eeff);
+            text-align: center
+        }
+
+        .whdr {
+            margin-bottom: 3.5rem
+        }
+
+        .notes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.8rem;
+            max-width: 880px;
+            margin: 0 auto
+        }
+
+        .note {
+            background: var(--white);
+            border-radius: 3px;
+            padding: 1.8rem 1.4rem;
+            box-shadow: 0 4px 28px rgba(139, 114, 196, .1), 0 1px 4px rgba(139, 114, 196, .07);
+            position: relative;
+            cursor: pointer;
+            transition: transform .4s, box-shadow .4s;
+            text-align: left;
+            transform: rotate(var(--r, 0deg));
+            border-top: 4px solid var(--bc, var(--lav))
+        }
+
+        .note:hover {
+            transform: rotate(0deg) translateY(-8px);
+            box-shadow: 0 14px 40px rgba(139, 114, 196, .2);
+            z-index: 10
+        }
+
+        .npin {
+            position: absolute;
+            top: -9px;
+            right: 18px;
+            width: 14px;
+            height: 14px;
+            background: var(--deep);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(139, 114, 196, .45)
+        }
+
+        .ncat {
+            font-family: 'Dancing Script', cursive;
+            font-size: .8rem;
+            color: var(--soft);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: .7rem;
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .ntitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: .7rem;
+            font-weight: 400
+        }
+
+        .nprev {
+            font-size: .84rem;
+            color: var(--mid);
+            line-height: 1.75
+        }
+
+        /* modal */
+        .moverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(58, 45, 85, .38);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .4s
+        }
+
+        .moverlay.on {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .modal {
+            background: var(--cream);
+            max-width: 580px;
+            width: 92%;
+            max-height: 82vh;
+            border-radius: 8px;
+            padding: 3rem;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(28px) scale(.96);
+            transition: transform .4s;
+            box-shadow: 0 20px 70px rgba(58, 45, 85, .2)
+        }
+
+        .moverlay.on .modal {
+            transform: translateY(0) scale(1)
+        }
+
+        .mclose {
+            position: absolute;
+            top: 1.3rem;
+            right: 1.3rem;
+            background: none;
+            border: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--soft);
+            cursor: pointer;
+            transition: color .3s
+        }
+
+        .mclose:hover {
+            color: var(--dark)
+        }
+
+        .mcat {
+            font-family: 'Dancing Script', cursive;
+            font-size: .9rem;
+            color: var(--soft);
+            margin-bottom: .9rem;
+            display: block
+        }
+
+        .mtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-style: italic;
+            font-weight: 300;
+            color: var(--dark);
+            margin-bottom: 1.3rem;
+            line-height: 1.2
+        }
+
+        .mbody {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.95;
+            color: var(--mid)
+        }
+
+        /* ── POLAROIDS ──────────────────────── */
+        #memories {
+            padding: 7rem 2rem;
+            background: linear-gradient(to bottom, #f3eeff, #fce8f3);
+            text-align: center
+        }
+
+        .pgrid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto
+        }
+
+        .polaroid {
+            background: var(--cream);
+            padding: .9rem .9rem 2.4rem;
+            box-shadow: 0 4px 18px rgba(139, 114, 196, .14), 0 1px 4px rgba(0, 0, 0, .05);
+            transform: rotate(var(--r, 0deg));
+            transition: transform .4s, box-shadow .4s;
+            cursor: pointer;
+            position: relative;
+            width: 190px;
+            flex-shrink: 0
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.06);
+            box-shadow: 0 14px 38px rgba(139, 114, 196, .28);
+            z-index: 10
+        }
+
+        .pimg {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--lilac), var(--blush));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative
+        }
+
+        .pimg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .pph {
+            font-family: 'Dancing Script', cursive;
+            font-size: .78rem;
+            color: var(--soft);
+            text-align: center;
+            padding: .8rem;
+            pointer-events: none;
+            line-height: 1.6
+        }
+
+        .pcap {
+            margin-top: .85rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            color: var(--mid);
+            text-align: center
+        }
+
+        .addbtn {
+            background: none;
+            border: 2px dashed var(--lav);
+            border-radius: 3px;
+            padding: .9rem .9rem 2.4rem;
+            width: 190px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            color: var(--soft);
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            transition: all .3s;
+            min-height: 225px;
+            flex-shrink: 0
+        }
+
+        .addbtn:hover {
+            border-color: var(--deep);
+            color: var(--deep);
+            background: rgba(196, 176, 232, .1)
+        }
+
+        /* ── PERSONAL ───────────────────────── */
+        #personal {
+            padding: 7rem 2rem;
+            background: linear-gradient(to bottom, #fce8f3, var(--cream));
+            text-align: center
+        }
+
+        .pinner {
+            max-width: 660px;
+            margin: 0 auto
+        }
+
+        .poem {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+            line-height: 2.3;
+            color: var(--mid);
+            margin-bottom: 2.5rem
+        }
+
+        .poem em {
+            color: var(--deep);
+            font-style: inherit;
+            font-weight: 600
+        }
+
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7rem;
+            justify-content: center;
+            margin-top: 1.8rem
+        }
+
+        .trait {
+            background: rgba(196, 176, 232, .18);
+            border: 1px solid rgba(196, 176, 232, .45);
+            border-radius: 100px;
+            padding: .45rem 1.1rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            color: var(--mid);
+            transition: all .3s;
+            cursor: default;
+            position: relative
+        }
+
+        .trait:hover {
+            background: rgba(196, 176, 232, .38);
+            transform: translateY(-2px);
+            color: var(--dark)
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: var(--cream);
+            padding: .25rem .7rem;
+            border-radius: 6px;
+            font-size: .72rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+            font-family: 'Dancing Script', cursive
+        }
+
+        .trait:hover .tooltip {
+            opacity: 1
+        }
+
+        /* ── HONEST TALK ─────────────────────── */
+        #honest {
+            padding: 7rem 2rem 14rem;
+            background: linear-gradient(155deg, #e8ecff, #f3eeff);
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hinner {
+            max-width: 860px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5
+        }
+
+        .lpaper {
+            background: var(--white);
+            padding: 3rem 3rem 3.5rem;
+            border-radius: 3px;
+            box-shadow: 0 8px 38px rgba(139, 114, 196, .14);
+            position: relative;
+            text-align: left;
+            margin-top: 2.5rem
+        }
+
+        .lpaper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 72px;
+            width: 1px;
+            height: 100%;
+            background: rgba(196, 176, 232, .38)
+        }
+
+        .lpaper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(transparent, transparent 31px, rgba(196, 176, 232, .13) 31px, rgba(196, 176, 232, .13) 32px);
+            pointer-events: none;
+            border-radius: 3px
+        }
+
+        .lgreet {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.45rem;
+            color: var(--deep);
+            margin-bottom: 1.3rem;
+            display: block;
+            position: relative;
+            z-index: 1
+        }
+
+        .lbody {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: .98rem;
+            line-height: 2.05;
+            color: var(--mid);
+            min-height: 700px;
+            position: relative;
+            z-index: 1
+        }
+
+        .lsign {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-top: 1.8rem;
+            display: block;
+            position: relative;
+            z-index: 1
+        }
+
+        .lnote {
+            font-family: 'Dancing Script', cursive;
+            font-size: .83rem;
+            color: var(--soft);
+            margin-top: .35rem;
+            display: block;
+            position: relative;
+            z-index: 1
+        }
+
+        .seal {
+            width: 56px;
+            height: 56px;
+            background: radial-gradient(circle at 35% 35%, #d4b0ee, #9b66cc);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -18px;
+            right: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 14px rgba(139, 114, 196, .4);
+            z-index: 10
+        }
+
+        /* ── ENDING ─────────────────────────── */
+        #ending {
+            padding: 9rem 2rem 7rem;
+            text-align: center;
+            background: linear-gradient(to bottom, #f3eeff 0%, #3a2d55 55%, #241c3a 100%);
+            position: relative;
+            overflow: hidden
+        }
+
+        .econtent {
+            position: relative;
+            z-index: 5
+        }
+
+        .etitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.9rem, 5vw, 3.8rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--cream);
+            margin-bottom: 1.8rem;
+            line-height: 1.3
+        }
+
+        .etext {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: rgba(253, 248, 245, .65);
+            max-width: 460px;
+            margin: 0 auto;
+            line-height: 2.1
+        }
+
+        .edots {
+            margin-top: 3.5rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: rgba(196, 176, 232, .35);
+            letter-spacing: 8px
+        }
+
+        /* ── NAV DOTS ────────────────────────── */
+        .navdots {
+            position: fixed;
+            right: 1.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            z-index: 100
+        }
+
+        .nd {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lav);
+            border: none;
+            outline: none;
+            cursor: pointer;
+            transition: all .3s;
+            padding: 0
+        }
+
+        .nd.on {
+            background: var(--deep);
+            transform: scale(1.6)
+        }
+
+        .nd:hover {
+            background: var(--deep)
+        }
+
+        @media(max-width:600px) {
+            .navdots {
+                display: none
+            }
+        }
+
+        /* ── TOAST ───────────────────────────── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(18px);
+            background: var(--dark);
+            color: var(--cream);
+            padding: .7rem 1.8rem;
+            border-radius: 100px;
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            opacity: 0;
+            transition: all .4s;
+            z-index: 9999;
+            pointer-events: none;
+            white-space: nowrap
+        }
+
+        .toast.on {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        @media(max-width:600px) {
+            .hname {
+                font-size: 3.5rem
+            }
+
+            .cd {
+                gap: .7rem
+            }
+
+            .cdi {
+                padding: .65rem .9rem;
+                min-width: 52px
+            }
+
+            .cdn {
+                font-size: 2rem
+            }
+
+            .lpaper {
+                padding: 2rem 1.5rem 2.5rem
+            }
+
+            .lpaper::before {
+                left: 36px
+            }
+
+            .modal {
+                padding: 1.8rem
+            }
+
+            .notes {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <canvas id="trail"></canvas>
+    <canvas id="stars-bg"></canvas>
+
+    <nav class="navdots">
+        <button class="nd on" onclick="gotoS('hero')" title="Home"></button>
+        <button class="nd" onclick="gotoS('writing')" title="Writing"></button>
+        <button class="nd" onclick="gotoS('memories')" title="Memories"></button>
+        <button class="nd" onclick="gotoS('personal')" title="Poem"></button>
+        <button class="nd" onclick="gotoS('honest')" title="Honest Talk"></button>
+        <button class="nd" onclick="gotoS('ending')" title="Ending"></button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- MODAL -->
+    <div class="moverlay" id="moverlay" onclick="closeMod(event)">
+        <div class="modal">
+            <button class="mclose" onclick="closeMod()">✕</button>
+            <span class="mcat" id="mcat"></span>
+            <h2 class="mtitle" id="mtitle"></h2>
+            <div class="mbody" id="mbody"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section id="hero">
+        <div class="b1 blob"></div>
+        <div class="b2 blob"></div>
+        <div class="b3 blob"></div>
+        <div class="b4 blob"></div>
+
+        <div class="hcontent">
+            <p class="hlabel">a little world made just for</p>
+            <h1 class="hname">MY Furball / Laati</h1>
+            <p class="hage">turning seventeen ✨</p>
+
+            <div class="editwrap">
+                <span class="edit-tip">✏ click to edit</span>
+                <p class="htag">
+                    This space is a collection of thoughts, feelings, and quiet moments — all gathered for the girl who
+                    turns every ordinary day into something worth remembering.
+                </p>
+            </div>
+
+            <div class="cdwrap">
+                <p class="cdlbl">her birthday is in</p>
+                <div class="cd" id="cd">
+                    <div class="cdi">
+                        <div class="cdn" id="cdd">--</div>
+                        <div class="cdu">days</div>
+                    </div>
+                    <div class="cdi">
+                        <div class="cdn" id="cdh">--</div>
+                        <div class="cdu">hours</div>
+                    </div>
+                    <div class="cdi">
+                        <div class="cdn" id="cdm">--</div>
+                        <div class="cdu">mins</div>
+                    </div>
+                    <div class="cdi">
+                        <div class="cdn" id="cds">--</div>
+                        <div class="cdu">secs</div>
+                    </div>
+                </div>
+                <p class="bdaymsg" id="bdaymsg">🎂 Happy Birthday, MY Furball / Laati! 🎂</p>
+            </div>
+        </div>
+
+        <span class="ssstar" style="top:14%;left:10%"
+            onclick="toast('✨ every star here was placed just for you')">✦</span>
+        <span class="ssstar" style="top:68%;right:7%"
+            onclick="toast('🌸 you are someone\'s favourite thought')">✿</span>
+        <span class="ssstar" style="bottom:22%;left:4%"
+            onclick="toast('📖 your story is still being written...')">◈</span>
+
+        <p class="scrollhint">scroll slowly</p>
+    </section>
+
+    <!-- ═══════════════ WRITING ═══════════ -->
+    <section id="writing">
+        <div class="whdr reveal" style="text-align:center;margin-bottom:3.5rem">
+            <span class="slbl">her thoughts live here</span>
+            <h2 class="stitle">The Writing Space</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="notes reveal">
+
+            <div class="note" style="--r:-2deg;--bc:#c4b0e8"
+                onclick="openMod('✉️ letters','A Letter to London',
+           'Dear London,<br><br>I have never met you. But I know the smell of your rain, the weight of your fog, the way your streets must feel under grey skies. I think you and I are already old friends.<br><br>I have lived in you through Woolf\'s sentences and Dickens\' alleys. I have heard you in every overcast afternoon that felt like a page from a novel I never finished. One day I will walk across your bridges and feel like I have finally arrived somewhere I was always going.<br><br>Save me a table at the café near the river.<br><br>Yours in anticipation,<br>MY Furball / Laati')">
+                <div class="npin"></div>
+                <div class="ncat">✉️ letters</div>
+                <div class="ntitle"><span onclick="event.stopPropagation()">A Letter to
+                        London</span></div>
+                <p class="nprev" onclick="event.stopPropagation()">Dear London, I have never met
+                    you. But I know the smell of your rain, the weight of your fog. I think you and I are already old
+                    friends...</p>
+            </div>
+
+            <div class="note" style="--r:2deg;--bc:#b8d8a0"
+                onclick="openMod('🌿 reflections','What She Knows',
+           'She knows that some people carry entire libraries inside them. She is one of them.<br><br>A whole world of stories, poems, and unfinished sentences lives just behind her eyes. You can see it sometimes — when she pauses mid-thought, looks at something no one else noticed, and smiles at a private joke the universe only told her.<br><br>She knows that feelings are not inconveniences. They are information. They are literature waiting to be written. She knows this the way she knows her own handwriting — instinctively, quietly, completely.')">
+                <div class="npin" style="background:#80b860"></div>
+                <div class="ncat">🌿 reflections</div>
+                <div class="ntitle"><span onclick="event.stopPropagation()">What She Knows</span>
+                </div>
+                <p class="nprev" onclick="event.stopPropagation()">She knows that some people
+                    carry entire libraries inside them. She is one of them. A whole world of stories, poems, and
+                    unfinished sentences...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═════════════ POLAROIDS ═══════════ -->
+    <section id="memories">
+        <div class="reveal" style="text-align:center;margin-bottom:3.5rem">
+            <span class="slbl">polaroids from the heart</span>
+            <h2 class="stitle">Memory Lane</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="pgrid reveal" id="pgrid">
+            <div class="polaroid" style="--r:-3deg">
+                <div class="pimg"><img src="assets/1.jpg" alt="Memory"></div>
+            </div>
+            <div class="polaroid" style="--r:2deg">
+                <div class="pimg"><img src="assets/2.jpg" alt="Memory"></div>
+            </div>
+            <div class="polaroid" style="--r:-1.5deg">
+                <div class="pimg"><img src="assets/3.jpg" alt="Memory"></div>
+            </div>
+            <div class="polaroid" style="--r:3deg">
+                <div class="pimg"><img src="assets/4.jpg" alt="Memory"></div>
+            </div>
+            <div class="polaroid" style="--r:-2deg">
+                <div class="pimg"><img src="assets/5.jpg" alt="Memory"></div>
+            </div>
+            <div class="polaroid" style="--r:1.5deg">
+                <div class="pimg"><img src="assets/6.jpg" alt="Memory"></div>
+            </div>
+            <div class="polaroid" style="--r:-1deg">
+                <div class="pimg"><img src="assets/7.jpg" alt="Memory"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════ POEM ════════════ -->
+    <section id="personal">
+        <div class="pinner">
+            <div class="reveal" style="text-align:center">
+                <span class="slbl">words for you</span>
+                <h2 class="stitle">A Poem</h2>
+            <div class="divider"></div>
+        </div>
+
+            <div class="poem reveal" style="transition-delay:.2s" style="white-space: pre-wrap; min-height: 200px; text-align: center; font-style: italic;">
+She doesn’t arrive
+she happens,
+like sunlight slipping through a half-open window,
+uninvited yet exactly on time.
+There’s a quiet rebellion in her gaze,
+soft eyes carrying storms they never release,
+like clouds that choose poetry
+over thunder.
+Her smile—
+not loud, not eager,
+just a hesitant curve of truth,
+as if happiness asked permission
+before touching her lips.
+Strands of her hair
+fall like unfinished sentences,
+each one whispering something
+the world is too noisy to hear.
+She stands between light and shadow,
+not choosing either
+because she is both,
+a gentle contradiction,
+an oxymoron wrapped in warmth.
+There’s something about her
+not beauty that demands attention,
+but the kind that lingers,
+like the last note of a song
+you didn’t know you needed.
+And if you look a little longer,
+just a second more than usual,
+you’ll realize
+she isn’t trying to be seen.
+She’s just…
+impossible to ignore.</div>
+        </div>
+    </section>
+
+    <!-- ═════════════ HONEST TALK ═════════ -->
+    <section id="honest">
+        <div class="hinner">
+            <div class="reveal" style="text-align:center">
+                <span class="slbl">from the heart</span>
+                <h2 class="stitle">Honest Talk</h2>
+            <div class="divider"></div>
+        </div>
+
+            <div class="lpaper reveal" style="transition-delay:.3s">
+                <div class="editwrap">
+                    <span class="edit-tip">✏ click to edit</span>
+                    <span class="lgreet">Dear Furball,</span>
+                </div>
+
+                <div class="lbody">
+                    There is something I have been meaning to say for a while now, and I figured your birthday — Hey so I still remember the first txt, me asking for work and then stretching that convo to I don't know how long. Now that if start scrolling i would never be able to find the beginning of this beautiful story that you have been a part of.<br><br>
+                    And yeah, selfish me still many times think that she ma fav person why she treats all the ppl same way and then I laugh on it cause common that's the furball that I love, my little kiddo and then I also think that I don't deserve that much of personal connection cause I couldn't be there because I wanted to maintain friendship with both at the time you know what I am talking about,<br><br>
+                    Still love to remember all the time, But yeah that birthday text Hurt the most with the text ending with "hope you don't secretly hate me" well for answering that i will never hate you i just cant, And yeah hope that if i am gonna make a frnd for life I wish it will be you, Ofc we wont speak as much as you get a guy ofc the distance will increase ofc i will make dumb decision<br><br>
+                    But always Remember if anything wrong happens I AM ALWAYS A TEXT/A CALL AWAY no need to see the time .And yeah i know i have said it but now you dont trust me that much, But yeah if you want to..💜<br><br>
+                    And my kiddo is saying she is not feeling well for somedays so take care of yourself everything else comes after that 
+                </div>
+
+                <div class="editwrap">
+                    <span class="edit-tip">✏ edit</span>
+                    <span class="lsign">with love, always —</span>
+                    <span class="lnote">p.s. happy 17th. the world got lucky when you showed up
+                        in it.</span>
+                </div>
+
+                <div class="seal">💜</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════ ENDING ══════════════ -->
+    <section id="ending">
+        <div class="econtent reveal">
+            <h2 class="etitle">If you made it here,<br>thank you for staying.</h2>
+            <div class="divider"
+                style="background:linear-gradient(to right,transparent,rgba(196,176,232,.4),transparent)"></div>
+            <p class="etext">
+                This little world was made with love, for you.<br>
+                Happy 17th, MY Furball / Laati.<br><br>
+                May this year be full of pages worth writing,<br>
+                of words that find their way home,<br>
+                and of moments that feel<br>
+                exactly like the stories you love.
+            </p>
+            <div class="edots">✦ ✦ ✦</div>
+        </div>
+        <span class="ssstar" style="bottom:1.5rem;right:1.5rem;color:rgba(196,176,232,.25)"
+            onclick="toast('🌙 you found the last secret. go tell her.')">✦</span>
+    </section>
+
+    <script>
+        // ── CURSOR + SPARKLE TRAIL ─────────────
+        const cur = document.getElementById('cursor');
+        const tc = document.getElementById('trail');
+        const tx = tc.getContext('2d');
+        tc.width = window.innerWidth; tc.height = window.innerHeight;
+        const pts = [];
+        let mx = -100, my = -100;
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+            const cols = ['#c4b0e8', '#f5c0d5', '#ddd0f7', '#a8c4f0', '#f0c8e8'];
+            for (let i = 0; i < 2; i++) {
+                pts.push({
+                    x: mx, y: my, vx: (Math.random() - .5) * 2.2, vy: (Math.random() - .5) * 2.2 - 1, life: 1,
+                    sz: Math.random() * 3.5 + 1, col: cols[Math.floor(Math.random() * cols.length)]
+                });
+            }
+        });
+
+        (function animP() {
+            tx.clearRect(0, 0, tc.width, tc.height);
+            for (let i = pts.length - 1; i >= 0; i--) {
+                const p = pts[i];
+                p.x += p.vx; p.y += p.vy; p.vy += .06; p.life -= .028;
+                if (p.life <= 0) { pts.splice(i, 1); continue }
+                tx.save(); tx.globalAlpha = p.life * .75; tx.fillStyle = p.col;
+                tx.translate(p.x, p.y); tx.rotate(p.life * 3);
+                tx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz);
+                tx.restore();
+            }
+            requestAnimationFrame(animP);
+        })();
+
+        // ── STARFIELD ─────────────────────────
+        const sc = document.getElementById('stars-bg');
+        const sx = sc.getContext('2d');
+        sc.width = window.innerWidth; sc.height = window.innerHeight;
+        const stars = [];
+        function initS() {
+            stars.length = 0;
+            for (let i = 0; i < 90; i++) {
+                stars.push({
+                    x: Math.random() * sc.width, y: Math.random() * sc.height,
+                    r: Math.random() * 1.4 + .2, ph: Math.random() * Math.PI * 2, sp: Math.random() * .008 + .003
+                });
+            }
+        }
+        initS();
+        (function animS() {
+            sx.clearRect(0, 0, sc.width, sc.height);
+            const t = Date.now() / 1000;
+            stars.forEach(s => {
+                const a = (Math.sin(t * s.sp * 10 + s.ph) + 1) / 2 * .5 + .08;
+                sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                sx.fillStyle = `rgba(196,176,232,${a})`; sx.fill();
+            });
+            requestAnimationFrame(animS);
+        })();
+
+        window.addEventListener('resize', () => {
+            tc.width = window.innerWidth; tc.height = window.innerHeight;
+            sc.width = window.innerWidth; sc.height = window.innerHeight;
+            initS();
+        });
+
+        // ── BUTTERFLIES ───────────────────────
+        const heroEl = document.getElementById('hero');
+        const bcols = ['#c4b0e8', '#f5c0d5', '#a8c4f0', '#e0b8e8', '#b8d8f0'];
+        function mkBf() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 40 30');
+            svg.setAttribute('width', '32'); svg.setAttribute('height', '24');
+            svg.classList.add('butterfly');
+            const c = bcols[Math.floor(Math.random() * bcols.length)];
+            const fd = (.38 + Math.random() * .28) + 's';
+            svg.innerHTML = `
+    <ellipse cx="10" cy="15" rx="9" ry="7" fill="${c}" opacity=".72">
+      <animateTransform attributeName="transform" type="rotate" values="0 10 15;14 10 15;0 10 15;-14 10 15;0 10 15" dur="${fd}" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="30" cy="15" rx="9" ry="7" fill="${c}" opacity=".72">
+      <animateTransform attributeName="transform" type="rotate" values="0 30 15;-14 30 15;0 30 15;14 30 15;0 30 15" dur="${fd}" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="10" cy="21" rx="7" ry="5" fill="${c}" opacity=".45">
+      <animateTransform attributeName="transform" type="rotate" values="0 10 21;14 10 21;0 10 21;-14 10 21;0 10 21" dur="${fd}" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="30" cy="21" rx="7" ry="5" fill="${c}" opacity=".45">
+      <animateTransform attributeName="transform" type="rotate" values="0 30 21;-14 30 21;0 30 21;14 30 21;0 30 21" dur="${fd}" repeatCount="indefinite"/>
+    </ellipse>
+    <line x1="20" y1="12" x2="20" y2="23" stroke="#9870c4" stroke-width="1" opacity=".5"/>
+  `;
+            svg.style.top = (5 + Math.random() * 82) + '%';
+            const dur = (14 + Math.random() * 18) + 's';
+            const delay = -Math.random() * 18 + 's';
+            svg.style.animationDuration = dur;
+            svg.style.animationDelay = delay;
+            heroEl.appendChild(svg);
+        }
+        for (let i = 0; i < 6; i++) mkBf();
+
+        // ── PETALS ────────────────────────────
+        const honestEl = document.getElementById('honest');
+        function mkPetal() {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (6 + Math.random() * 9) + 's';
+            p.style.animationDelay = -Math.random() * 12 + 's';
+            p.style.background = ['#f5b8cc', '#c4b0e8', '#ddd0f7', '#f0d0e8'][Math.floor(Math.random() * 4)];
+            p.style.transform = 'rotate(' + Math.random() * 50 + 'deg)';
+            honestEl.appendChild(p);
+        }
+        for (let i = 0; i < 14; i++) mkPetal();
+
+        // ── COUNTDOWN ─────────────────────────
+        function updCD() {
+            const bday = new Date('2026-03-25T00:00:00');
+            const diff = bday - new Date();
+            if (diff <= 0) {
+                document.getElementById('cd').style.display = 'none';
+                document.querySelector('.cdlbl').style.display = 'none';
+                document.getElementById('bdaymsg').style.display = 'block';
+                return;
+            }
+            const d = Math.floor(diff / (864e5));
+            const h = Math.floor((diff % 864e5) / 36e5);
+            const m = Math.floor((diff % 36e5) / 6e4);
+            const s = Math.floor((diff % 6e4) / 1e3);
+            document.getElementById('cdd').textContent = String(d).padStart(2, '0');
+            document.getElementById('cdh').textContent = String(h).padStart(2, '0');
+            document.getElementById('cdm').textContent = String(m).padStart(2, '0');
+            document.getElementById('cds').textContent = String(s).padStart(2, '0');
+        }
+        updCD(); setInterval(updCD, 1000);
+
+        // ── MODAL ─────────────────────────────
+        const moverlay = document.getElementById('moverlay');
+        function openMod(cat, title, body) {
+            const notes = document.querySelectorAll('.note');
+            let activeNote = null;
+            for(let n of notes) {
+                if(n.querySelector('.ncat').textContent.includes(cat)) {
+                    activeNote = n;
+                    break;
+                }
+            }
+
+            let currentTitle = title;
+            let currentPreview = "";
+            let originalPreview = "";
+            
+            if (activeNote) {
+                currentTitle = activeNote.querySelector('.ntitle span').innerText;
+                currentPreview = activeNote.querySelector('.nprev').innerText;
+                
+                if (!activeNote.dataset.originalPreview) {
+                    activeNote.dataset.originalPreview = currentPreview.trim();
+                }
+                originalPreview = activeNote.dataset.originalPreview;
+                
+                // If user edited the preview text, make the body exactly that text.
+                if (currentPreview.trim() !== originalPreview) {
+                    body = currentPreview.replace(/\n/g, '<br>');
+                } else if (activeNote.dataset.editedBody) {
+                    body = activeNote.dataset.editedBody;
+                }
+            }
+
+            const mcatEl = document.getElementById('mcat');
+            const mtitleEl = document.getElementById('mtitle');
+            const mbodyEl = document.getElementById('mbody');
+
+            mcatEl.textContent = cat;
+            mtitleEl.textContent = currentTitle;
+            mbodyEl.innerHTML = body;
+            
+            mtitleEl.contentEditable = "false";
+            mbodyEl.contentEditable = "false";
+
+            mtitleEl.oninput = () => {
+                if (activeNote) activeNote.querySelector('.ntitle span').innerText = mtitleEl.innerText;
+            };
+            mbodyEl.oninput = () => {
+                if (activeNote) {
+                    activeNote.dataset.editedBody = mbodyEl.innerHTML;
+                    // Update preview with the first 120 chars
+                    const plainText = mbodyEl.innerText;
+                    activeNote.querySelector('.nprev').innerText = plainText.length > 120 ? plainText.substring(0, 117) + '...' : plainText;
+                }
+            };
+
+            moverlay.classList.add('on');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMod(e) {
+            if (e && e.target !== moverlay) return;
+            moverlay.classList.remove('on');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMod(); });
+
+        // ── POLAROIDS ─────────────────────────
+        let curImg = null;
+        function pickImg(el) { curImg = el; document.getElementById('filein').click(); }
+        function loadImg(e) {
+            const f = e.target.files[0];
+            if (!f || !curImg) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                curImg.innerHTML = `<img src="${ev.target.result}" alt="memory" style="width:100%;height:100%;object-fit:cover">`;
+                toast('📸 memory added ✨');
+            };
+            r.readAsDataURL(f);
+            e.target.value = '';
+        }
+        function addPolaroid() {
+            const g = document.getElementById('pgrid');
+            const btn = g.querySelector('.addbtn');
+            const rots = [-3, -2, -1.5, 1.5, 2, 3];
+            const r = rots[Math.floor(Math.random() * rots.length)];
+            const p = document.createElement('div');
+            p.className = 'polaroid'; p.style.setProperty('--r', r + 'deg');
+            p.innerHTML = `<div class="pimg" onclick="pickImg(this)"><div class="pph">tap to add her photo 🌸</div></div>
+               <p class="pcap" contenteditable="true">a new memory 💜</p>`;
+            g.insertBefore(p, btn);
+            toast('✨ new polaroid added');
+        }
+
+        // ── SCROLL REVEAL ─────────────────────
+        const ro = new IntersectionObserver(es => {
+            es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+        }, { threshold: .12 });
+        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+        // ── NAV DOTS ──────────────────────────
+        const secs = ['hero', 'writing', 'memories', 'personal', 'honest', 'ending'];
+        const nds = document.querySelectorAll('.nd');
+        function gotoS(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+        window.addEventListener('scroll', () => {
+            const mid = window.scrollY + window.innerHeight / 2;
+            secs.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight) {
+                    nds.forEach(d => d.classList.remove('on'));
+                    nds[i]?.classList.add('on');
+                }
+            });
+        }, { passive: true });
+
+        // ── PARALLAX ─────────────────────────
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            document.querySelectorAll('.blob').forEach((b, i) => {
+                b.style.transform = `translateY(${y * (.04 + i * .015)}px)`;
+            });
+        }, { passive: true });
+
+        // ── TOAST ────────────────────────────
+        function toast(msg) {
+            const t = document.querySelector('.toast');
+            t.textContent = msg; t.classList.add('on');
+            setTimeout(() => t.classList.remove('on'), 3000);
+        }
+
+        // ── TOUCH: DISABLE CUSTOM CURSOR ─────
+        if ('ontouchstart' in window) {
+            cur.style.display = 'none';
+            document.body.style.cursor = 'auto';
+        }
+    </script>
+</body>
+
+</html>
